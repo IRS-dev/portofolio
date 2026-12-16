@@ -1,0 +1,199 @@
+export const PROFILE = {
+  brand: 'Irsdev',
+  fullName: 'Irsdev',
+  role: 'Fullstack Developer',
+  status: 'Mahasiswa UT · Fullstack Developer',
+  university: 'Universitas Terbuka (UT)',
+  location: 'Indonesia',
+  availability: 'AVAILABLE FOR WORK',
+  github: 'https://github.com/irs-dev',
+  email: 'irsdev.contact@gmail.com',
+  bioShort:
+    'Mahasiswa Universitas Terbuka sekaligus Fullstack Developer yang fokus membangun aplikasi web interaktif, arsitektur frontend-backend yang rapi, serta pengalaman antarmuka yang responsif dan berkesan.',
+  bioExtended:
+    'Menggabungkan disiplin akademik di Universitas Terbuka dengan praktik rekayasa perangkat lunak modern. Terbiasa mengerjakan siklus penuh produk web — mulai dari perancangan antarmuka, komponen frontend interaktif, integrasi API, manajemen data, hingga deployment produksi.',
+  highlights: [
+    { label: 'Status', value: 'Mahasiswa Universitas Terbuka' },
+    { label: 'Role', value: 'Fullstack Developer' },
+    { label: 'Focus', value: 'Web Apps, UI Engineering, Fullstack Architecture' },
+    { label: 'GitHub', value: 'github.com/irs-dev' }
+  ]
+};
+
+export const PROJECTS = [
+  {
+    id: 'hijrahin',
+    title: 'HijrahIn',
+    shortName: 'HijrahIn',
+    category: 'Community Web App',
+    year: '2026',
+    folderColor: '#10b981',
+    accentColor: '#34d399',
+    bgGradient: ['#064e3b', '#047857', '#022c22'],
+    url: 'https://irs-dev.github.io/HijrahIn/',
+    repoUrl: 'https://github.com/irs-dev/HijrahIn',
+    headline: 'Direktori event kajian, majelis ilmu, dan circle komunitas Muslim Indonesia',
+    description:
+      'Platform web komunitas untuk menemukan jadwal kajian terdekat, menjelajahi 100+ circle aktif, mengelola tiket kehadiran, dan membangun lingkungan hijrah yang positif secara terstruktur.',
+    info: {
+      linkLabel: 'irs-dev.github.io/HijrahIn',
+      platform: 'Responsive Web Application',
+      stack: 'Fullstack Web · Modern JS · REST / Community Data',
+      timeline: '2026',
+      focus: 'Event Discovery & Circle Directory'
+    },
+    tags: ['Community Platform', 'Event Directory', 'Responsive UI', 'GitHub Pages'],
+    previewBadge: 'Kajian & Circle',
+    previewStats: ['100+ Circle Aktif', 'Jelajah Events', 'Tiket & Jadwal']
+  },
+  {
+    id: 'undangan-nikah',
+    title: 'Sakinah Digital',
+    shortName: 'Undangan Nikah',
+    category: 'Digital Invitation Builder',
+    year: '2026',
+    folderColor: '#f43f5e',
+    accentColor: '#fb7185',
+    bgGradient: ['#4c0519', '#881337', '#1f0912'],
+    url: 'https://irs-dev.github.io/undangan-nikah/',
+    repoUrl: 'https://github.com/irs-dev/undangan-nikah',
+    headline: 'Platform pembuat undangan pernikahan digital elegan berbasis Vue 3',
+    description:
+      'Aplikasi web modern untuk menyusun, mengkustomisasi, dan membagikan undangan pernikahan digital yang responsif di perangkat mobile, lengkap dengan tata letak estetis, amplop digital, dan RSVP tamu.',
+    info: {
+      linkLabel: 'irs-dev.github.io/undangan-nikah',
+      platform: 'SPA Web Application',
+      stack: 'Vue 3 · Vite · Modern CSS · GitHub Pages',
+      timeline: '2026',
+      focus: 'Custom Invitation & Mobile Experience'
+    },
+    tags: ['Vue 3', 'Digital Invitation', 'Mobile-First', 'Interactive UI'],
+    previewBadge: 'Vue 3 App',
+    previewStats: ['Tema Elegan', 'RSVP & Ucapan', 'Mobile Ready']
+  },
+  {
+    id: 'krillion-clone',
+    title: 'KRILLION Indonesia',
+    shortName: 'KRILLION Quiz',
+    category: 'Interactive Web Game',
+    year: '2026',
+    folderColor: '#38bdf8',
+    accentColor: '#7dd3fc',
+    bgGradient: ['#082f49', '#0369a1', '#020617'],
+    url: 'https://irs-dev.github.io/krillion-clone/',
+    repoUrl: 'https://github.com/irs-dev/krillion-clone',
+    headline: 'Game kuis jawaban langka bertema penyelaman laut dalam dengan audio ambien',
+    description:
+      'Permainan trivia interaktif berbahasa Indonesia dengan atmosfer bawah laut imersif, mode Harian, Tanpa Batas, dan Duel 1v1, efek suara sonar, serta pengaturan aksesibilitas keterbacaan penuh.',
+    info: {
+      linkLabel: 'irs-dev.github.io/krillion-clone',
+      platform: 'Interactive Browser Game',
+      stack: 'JavaScript · Web Audio · Game Loop & Accessibility',
+      timeline: '2026',
+      focus: 'Gamification, Audio & Accessibility'
+    },
+    tags: ['Trivia Game', 'Web Audio', 'Duel 1v1', 'Accessibility'],
+    previewBadge: 'Zona Cahaya · 0m',
+    previewStats: ['Mode Harian', 'Duel 1v1', 'Audio Bawah Laut']
+  }
+];
+
+export const EXPLORATIONS = [
+  {
+    id: 'exp-1',
+    title: 'HIJRAHIN DIRECTORY',
+    subtitle: 'Community & Kajian Discovery UI',
+    tag: 'PROJECT 01',
+    accent: '#10b981',
+    bg: ['#06281e', '#0d4f3c'],
+    url: 'https://irs-dev.github.io/HijrahIn/',
+    summary: 'Filter kajian, eksplorasi 100+ circle aktif, dan manajemen tiket event jamaah.'
+  },
+  {
+    id: 'exp-2',
+    title: 'SAKINAH DIGITAL',
+    subtitle: 'Vue 3 Wedding Invitation Studio',
+    tag: 'PROJECT 02',
+    accent: '#fb7185',
+    bg: ['#2e0b16', '#5e172c'],
+    url: 'https://irs-dev.github.io/undangan-nikah/',
+    summary: 'Builder undangan nikah digital responsif dengan tipografi romantis & RSVP.'
+  },
+  {
+    id: 'exp-3',
+    title: 'KRILLION DEEP SEA',
+    subtitle: 'Rare-Answer Trivia & Sonar Audio',
+    tag: 'PROJECT 03',
+    accent: '#38bdf8',
+    bg: ['#071e30', '#0c4a6e'],
+    url: 'https://irs-dev.github.io/krillion-clone/',
+    summary: 'Zona Cahaya 0m, mode Duel 1v1, serta opsi font Piksel / Baca Mudah.'
+  },
+  {
+    id: 'exp-4',
+    title: 'FULLSTACK ARCHITECTURE',
+    subtitle: 'REST API · Auth · Database Design',
+    tag: 'ENGINEERING',
+    accent: '#a78bfa',
+    bg: ['#1b1236', '#3b2470'],
+    url: 'https://github.com/irs-dev',
+    summary: 'Node.js, Express, PostgreSQL/MySQL, integrasi frontend modern & CI/CD.'
+  },
+  {
+    id: 'exp-5',
+    title: 'THREE.JS WEBGL LAB',
+    subtitle: 'Procedural 3D Desk & Shaders',
+    tag: 'CREATIVE DEV',
+    accent: '#fbbf24',
+    bg: ['#261808', '#52320d'],
+    url: 'https://github.com/irs-dev',
+    summary: 'Eksperimen pencahayaan PBR, animasi kamera interaktif, dan hologram partikel.'
+  },
+  {
+    id: 'exp-6',
+    title: 'UNIVERSITAS TERBUKA',
+    subtitle: 'Academic & Self-Driven Builder',
+    tag: 'PROFILE',
+    accent: '#60a5fa',
+    bg: ['#0c1c36', '#1e3a6d'],
+    url: 'https://github.com/irs-dev',
+    summary: 'Belajar mandiri terstruktur sebagai Mahasiswa UT sambil ship produk nyata.'
+  }
+];
+
+export const RESUME = {
+  education: [
+    {
+      institution: 'Universitas Terbuka (UT)',
+      degree: 'Mahasiswa Aktif — Pengembangan Perangkat Lunak & Sistem Web',
+      period: 'Sekarang',
+      detail:
+        'Menjalankan studi fleksibel berbasis kemandirian tinggi sembari aktif membangun proyek fullstack, UI interaktif, dan aplikasi web siap pakai.'
+    }
+  ],
+  skills: [
+    {
+      group: 'Frontend Engineering',
+      items: ['JavaScript (ES6+)', 'TypeScript', 'Vue 3', 'React', 'Three.js / WebGL', 'Tailwind CSS', 'HTML5 & CSS3']
+    },
+    {
+      group: 'Backend & Database',
+      items: ['Node.js', 'Express.js', 'REST API Design', 'PostgreSQL', 'MySQL', 'MongoDB', 'Auth & Security']
+    },
+    {
+      group: 'Tools & Deployment',
+      items: ['Git & GitHub', 'Vite', 'GitHub Pages', 'Docker Basics', 'Figma to Code', 'Responsive Optimization']
+    }
+  ],
+  experience: [
+    {
+      role: 'Fullstack Web Developer (Independent & Project-Based)',
+      period: '2024 — Sekarang',
+      bullets: [
+        'Merancang dan meluncurkan HijrahIn — direktori kajian & 100+ circle komunitas Muslim dengan antarmuka responsif.',
+        'Membangun Sakinah Digital menggunakan Vue 3 untuk pembuatan undangan pernikahan digital yang cepat dan mobile-friendly.',
+        'Mengembangkan KRILLION Indonesia — game trivia kuis jawaban langka dengan mode Duel 1v1, audio ambien bawah laut, dan kontrol aksesibilitas.'
+      ]
+    }
+  ]
+};
