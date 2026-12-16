@@ -1,3 +1,8 @@
+// Paste URL Web App dari Google Apps Script (akhiran /exec) agar pesan langsung masuk ke Google Sheet:
+// https://docs.google.com/spreadsheets/d/1YFnmkAOMuK4JpzKL63XxxTq9WQvv6EuGz0MPiSsXae8/edit?gid=0#gid=0
+export const CONTACT_SHEET_WEBAPP_URL =
+  'https://script.google.com/macros/s/AKfycbxmX2AQFJ2T30U86R0oHrFYogl5xD8zD9vHoYJTnw829QOELM4o0J-19cuab0vON_LizQ/exec';
+
 export const PROFILE = {
   brand: 'Irsdev',
   fullName: 'Irsdev',

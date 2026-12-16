@@ -67,6 +67,16 @@ export class DeskScene {
     this.raycaster = new THREE.Raycaster();
     this.lastRaycastTime = 0;
     this.desiredPos = new THREE.Vector3();
+    this.desiredLook = new THREE.Vector3();
+
+    // Mobile portrait horizontal swipe-to-pan state
+    this.panX = 0;
+    this.panTargetX = 0;
+    this.touchDragging = false;
+    this.touchMoved = false;
+    this.touchStartX = 0;
+    this.touchStartY = 0;
+    this.touchStartPanX = 0;
 
     this.interactives = [];
     this.hoveredItem = null;
@@ -109,8 +119,9 @@ export class DeskScene {
       powerPreference: 'high-performance',
       stencil: false
     });
-    // Cap pixel ratio at 1.5 for crisp visuals + smooth 60 FPS on integrated GPUs
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    // Cap pixel ratio at 1.25 on mobile and 1.5 on desktop for smooth 60 FPS
+    const maxDpr = window.innerWidth < 768 ? 1.25 : 1.5;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -1102,7 +1113,11 @@ export class DeskScene {
     };
 
     this._onClick = (e) => {
-      if (this.paused || e.target !== this.renderer.domElement) return;
+      if (this.paused || this.touchMoved || e.target !== this.renderer.domElement) return;
+      this.ndc.set(
+        (e.clientX / window.innerWidth) * 2 - 1,
+        -(e.clientY / window.innerHeight) * 2 + 1
+      );
       this.raycaster.setFromCamera(this.ndc, this.camera);
       const hits = this.raycaster.intersectObjects(this.interactives, false);
       if (hits.length > 0) {
@@ -1111,6 +1126,39 @@ export class DeskScene {
           this.callbacks.onInteract(info.action);
         }
       }
+    };
+
+    this._onTouchStart = (e) => {
+      if (this.paused || e.target !== this.renderer.domElement || e.touches.length !== 1) return;
+      this.touchDragging = true;
+      this.touchMoved = false;
+      this.touchStartX = e.touches[0].clientX;
+      this.touchStartY = e.touches[0].clientY;
+      this.touchStartPanX = this.panTargetX;
+    };
+
+    this._onTouchMove = (e) => {
+      if (!this.touchDragging || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - this.touchStartX;
+      const dy = e.touches[0].clientY - this.touchStartY;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+        this.touchMoved = true;
+      }
+      if (this.currentView === 'desk' && window.innerWidth / window.innerHeight < 1.05) {
+        const panScale = 3.8 / Math.max(320, window.innerWidth);
+        this.panTargetX = THREE.MathUtils.clamp(
+          this.touchStartPanX - dx * panScale,
+          -1.65,
+          1.45
+        );
+      }
+    };
+
+    this._onTouchEnd = () => {
+      this.touchDragging = false;
+      setTimeout(() => {
+        this.touchMoved = false;
+      }, 60);
     };
 
     this._onResize = () => this.onResize();
@@ -1125,6 +1173,9 @@ export class DeskScene {
 
     window.addEventListener('pointermove', this._onPointerMove, { passive: true });
     window.addEventListener('click', this._onClick);
+    window.addEventListener('touchstart', this._onTouchStart, { passive: true });
+    window.addEventListener('touchmove', this._onTouchMove, { passive: true });
+    window.addEventListener('touchend', this._onTouchEnd, { passive: true });
     window.addEventListener('resize', this._onResize);
     document.addEventListener('visibilitychange', this._onVisibility);
   }
@@ -1161,6 +1212,9 @@ export class DeskScene {
 
   setView(viewName) {
     this.currentView = viewName;
+    if (viewName !== 'desk') {
+      this.panTargetX = 0;
+    }
     const preset = CAMERA_PRESETS[viewName] || CAMERA_PRESETS.desk;
     this.camPosTarget.copy(preset.pos);
     this.camLookTarget.copy(preset.target);
@@ -1192,17 +1246,39 @@ export class DeskScene {
   }
 
   adjustCameraForAspect() {
-    const aspect = Math.max(0.55, window.innerWidth / window.innerHeight);
+    const rawAspect = window.innerWidth / Math.max(1, window.innerHeight);
+    const isPortraitPhone = rawAspect < 0.92;
     const preset = CAMERA_PRESETS[this.currentView] || CAMERA_PRESETS.desk;
-    this.camPosTarget.copy(preset.pos);
 
-    if (preset.minVisibleWidth) {
+    this.camPosTarget.copy(preset.pos);
+    this.camLookTarget.copy(preset.target);
+
+    if (!isPortraitPhone) {
+      this.panTargetX = 0;
+    }
+
+    // On portrait phones, frame desk closer (~3.15 units wide) so CRT & props stay crisp,
+    // and user can swipe left/right to explore the entire desk naturally!
+    let targetWidth = preset.minVisibleWidth;
+    if (isPortraitPhone) {
+      if (this.currentView === 'desk') {
+        targetWidth = 3.15;
+        this.camPosTarget.y = 2.24;
+        this.camLookTarget.y = 2.08;
+      } else if (this.currentView === 'exploration') {
+        targetWidth = 1.24;
+        this.camPosTarget.y = 2.16;
+        this.camLookTarget.y = 2.16;
+      }
+    }
+
+    if (targetWidth) {
       const vFovRad = THREE.MathUtils.degToRad(this.camera.fov);
       const baseDist = Math.max(0.5, preset.pos.z - preset.target.z);
-      const visibleWidthAtBase = 2 * baseDist * Math.tan(vFovRad / 2) * aspect;
-      if (visibleWidthAtBase < preset.minVisibleWidth) {
+      const visibleWidthAtBase = 2 * baseDist * Math.tan(vFovRad / 2) * rawAspect;
+      if (visibleWidthAtBase < targetWidth) {
         const requiredDist =
-          preset.minVisibleWidth / (2 * Math.tan(vFovRad / 2) * aspect);
+          targetWidth / (2 * Math.tan(vFovRad / 2) * Math.max(0.42, rawAspect));
         this.camPosTarget.z = preset.target.z + requiredDist;
       }
     }
@@ -1211,7 +1287,9 @@ export class DeskScene {
   onResize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    this.camera.aspect = w / h;
+    const maxDpr = w < 768 ? 1.25 : 1.5;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+    this.camera.aspect = w / Math.max(1, h);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.adjustCameraForAspect();
@@ -1260,15 +1338,21 @@ export class DeskScene {
       else if (car.position.x < -0.25) car.position.x = 3.1;
     }
 
-    // Smooth camera lerp + pointer parallax
-    const parallaxStrength = this.currentView === 'desk' ? 0.14 : 0.025;
+    // Smooth camera lerp + pointer parallax + mobile swipe pan
+    const lerpFactor = 1 - Math.exp(-5.4 * dt);
+    this.panX += (this.panTargetX - this.panX) * lerpFactor;
+
+    const isTouchWidth = window.innerWidth < 768;
+    const parallaxStrength = isTouchWidth ? 0 : this.currentView === 'desk' ? 0.14 : 0.025;
     this.desiredPos.copy(this.camPosTarget);
-    this.desiredPos.x += this.mouse.x * parallaxStrength;
+    this.desiredPos.x += this.panX + this.mouse.x * parallaxStrength;
     this.desiredPos.y += this.mouse.y * parallaxStrength * 0.5;
 
-    const lerpFactor = 1 - Math.exp(-5.4 * dt);
+    this.desiredLook.copy(this.camLookTarget);
+    this.desiredLook.x += this.panX;
+
     this.camera.position.lerp(this.desiredPos, lerpFactor);
-    this.camLookCurrent.lerp(this.camLookTarget, lerpFactor);
+    this.camLookCurrent.lerp(this.desiredLook, lerpFactor);
     this.camera.lookAt(this.camLookCurrent);
 
     if (this.holoPivot) {
@@ -1329,6 +1413,9 @@ export class DeskScene {
     this.stopLoop();
     window.removeEventListener('pointermove', this._onPointerMove);
     window.removeEventListener('click', this._onClick);
+    window.removeEventListener('touchstart', this._onTouchStart);
+    window.removeEventListener('touchmove', this._onTouchMove);
+    window.removeEventListener('touchend', this._onTouchEnd);
     window.removeEventListener('resize', this._onResize);
     document.removeEventListener('visibilitychange', this._onVisibility);
     this.renderer.dispose();

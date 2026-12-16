@@ -1,4 +1,4 @@
-import { PROFILE, PROJECTS, RESUME, EXPLORATIONS } from '../data/portfolioData.js';
+import { PROFILE, PROJECTS, RESUME, EXPLORATIONS, CONTACT_SHEET_WEBAPP_URL } from '../data/portfolioData.js';
 
 function folderSvg(color) {
   return `<svg width="20" height="17" viewBox="0 0 24 20" fill="none" aria-hidden="true">
@@ -415,21 +415,22 @@ export class OverlayManager {
             </div>
           </div>
 
-          <form id="contact-form" class="resume-block">
+          <form id="contact-form" class="resume-block contact-form-card">
             <h3>Kirim Pesan Cepat</h3>
             <div class="form-field">
               <label for="msg-name">NAMA KAMU</label>
-              <input id="msg-name" type="text" placeholder="Contoh: Budi Santoso" required />
+              <input id="msg-name" name="name" type="text" placeholder="Contoh: Budi Santoso" autocomplete="name" required />
             </div>
             <div class="form-field">
               <label for="msg-email">EMAIL</label>
-              <input id="msg-email" type="email" placeholder="nama@email.com" required />
+              <input id="msg-email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required />
             </div>
             <div class="form-field">
               <label for="msg-body">PESAN / DETAIL PROYEK</label>
-              <textarea id="msg-body" rows="4" placeholder="Ceritakan ide website atau kolaborasi yang ingin dibuat..." required></textarea>
+              <textarea id="msg-body" name="message" rows="4" placeholder="Ceritakan ide website atau kolaborasi yang ingin dibuat..." required></textarea>
             </div>
-            <button class="btn-os btn-os-primary" type="submit">Kirim Pesan →</button>
+            <button class="btn-os btn-os-primary" id="contact-submit-btn" type="submit">Kirim Pesan →</button>
+            <p id="contact-status-note" class="form-status-note hidden"></p>
           </form>
         </div>
       </div>
@@ -596,12 +597,72 @@ export class OverlayManager {
 
     const form = document.getElementById('contact-form');
     if (form) {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('msg-name').value.trim();
+        const email = document.getElementById('msg-email').value.trim();
+        const message = document.getElementById('msg-body').value.trim();
+        const submitBtn = document.getElementById('contact-submit-btn');
+        const noteEl = document.getElementById('contact-status-note');
+
+        if (!name || !email || !message) return;
         this.handlers.onClickSfx();
-        this.showToast(`Terima kasih ${name || 'teman'}! Pesan siap dikirim (versi lokal).`);
-        form.reset();
+
+        const endpoint = (CONTACT_SHEET_WEBAPP_URL || '').trim();
+        if (!endpoint) {
+          this.showToast('Terimakasih sudah mengirim pesan.');
+          if (noteEl) {
+            noteEl.textContent = 'Terimakasih sudah mengirim pesan.';
+            noteEl.style.color = '#34d399';
+            noteEl.classList.remove('hidden');
+          }
+          form.reset();
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Mengirim...';
+        }
+
+        try {
+          const payload = new URLSearchParams({
+            name,
+            email,
+            message,
+            source: window.location.href
+          });
+
+          // Google Apps Script Web App menerima POST URL-encoded tanpa preflight CORS
+          await fetch(endpoint, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+            },
+            body: payload.toString()
+          });
+
+          this.showToast('Terimakasih sudah mengirim pesan.');
+          if (noteEl) {
+            noteEl.textContent = 'Terimakasih sudah mengirim pesan.';
+            noteEl.style.color = '#34d399';
+            noteEl.classList.remove('hidden');
+          }
+          form.reset();
+        } catch (_) {
+          this.showToast('Gagal mengirim pesan. Silakan coba lagi.');
+          if (noteEl) {
+            noteEl.textContent = 'Gagal mengirim pesan. Silakan coba lagi.';
+            noteEl.style.color = '#f87171';
+            noteEl.classList.remove('hidden');
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Kirim Pesan →';
+          }
+        }
       });
     }
   }
