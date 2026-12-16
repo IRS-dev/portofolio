@@ -244,7 +244,7 @@ export class OverlayManager {
       <div class="modal-body">
         <div class="about-grid">
           <div class="avatar-card">
-            <div class="avatar-monogram">I</div>
+            <div class="avatar-monogram" style="font-size: 28px; letter-spacing: -0.04em;">Irs<span style="color:#7dd3fc;">.</span></div>
             <div>
               <h2 style="font-family: var(--font-display); font-size: 22px;">${PROFILE.fullName}</h2>
               <div style="font-family: var(--font-mono); font-size: 12px; color: var(--accent-blue); margin-top: 4px;">
