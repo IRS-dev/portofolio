@@ -125,6 +125,31 @@ export const PROJECTS = [
     tags: ['React', 'Tailwind CSS', 'TMDB API', 'YouTube Trailers'],
     previewBadge: 'React · TMDB API',
     previewStats: ['Cinema Trailers', 'TMDB v3 Live', 'Mobile Responsive']
+  },
+  {
+    id: 'spotify-clone',
+    title: 'Spotify Clone',
+    shortName: 'Spotify Clone',
+    category: 'Music Web Player',
+    year: '2026',
+    folderColor: '#1db954',
+    accentColor: '#4ade80',
+    bgGradient: ['#052e16', '#15803d', '#09090b'],
+    url: 'https://irs-dev.github.io/spotify-clone/',
+    repoUrl: 'https://github.com/IRS-dev/spotify-clone',
+    headline: 'Kloning pemutar musik desktop Spotify dengan Next.js 15 dan AudioMeta Music Intelligence API',
+    description:
+      'Web player bergaya Spotify bertenaga Next.js 15, TypeScript, dan Tailwind CSS terintegrasi AudioMeta API — dilengkapi Home Feed dinamis, Live Search, AudioMeta Inspector (BPM, Musical Key, ISRC & playcount global), pemutar preview 30 detik lengkap dengan Queue/Shuffle/Repeat, serta Liked Songs & Custom Playlists di localStorage.',
+    info: {
+      linkLabel: 'irs-dev.github.io/spotify-clone',
+      platform: 'Desktop & Web Music Player',
+      stack: 'Next.js 15 · TypeScript · Tailwind CSS · AudioMeta API',
+      timeline: '2026',
+      focus: 'Audio Player State, Music Metadata & Live Search'
+    },
+    tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'AudioMeta API'],
+    previewBadge: 'Next.js 15 · AudioMeta',
+    previewStats: ['BPM & Key Inspector', '30s Preview Player', 'Custom Playlists']
   }
 ];
 
@@ -171,6 +196,16 @@ export const EXPLORATIONS = [
   },
   {
     id: 'exp-5',
+    title: 'SPOTIFY CLONE',
+    subtitle: 'Next.js 15 · TypeScript · AudioMeta API',
+    tag: 'PROJECT 05',
+    accent: '#1db954',
+    bg: ['#052412', '#14532d'],
+    url: 'https://irs-dev.github.io/spotify-clone/',
+    summary: 'Web player Spotify dengan inspektor BPM/Key, pencarian live, pemutar preview 30 detik & playlist lokal.'
+  },
+  {
+    id: 'exp-6',
     title: 'FULLSTACK ARCHITECTURE',
     subtitle: 'REST API · Auth · Database Design',
     tag: 'ENGINEERING',
@@ -178,16 +213,6 @@ export const EXPLORATIONS = [
     bg: ['#1b1236', '#3b2470'],
     url: 'https://github.com/irs-dev',
     summary: 'Node.js, Express, PostgreSQL/MySQL, integrasi frontend modern & CI/CD.'
-  },
-  {
-    id: 'exp-6',
-    title: 'THREE.JS WEBGL LAB',
-    subtitle: 'Procedural 3D Desk & Shaders',
-    tag: 'CREATIVE DEV',
-    accent: '#fbbf24',
-    bg: ['#261808', '#52320d'],
-    url: 'https://github.com/irs-dev',
-    summary: 'Eksperimen pencahayaan PBR, animasi kamera interaktif, dan hologram partikel.'
   }
 ];
 
@@ -204,7 +229,7 @@ export const RESUME = {
   skills: [
     {
       group: 'Frontend Engineering',
-      items: ['JavaScript (ES6+)', 'TypeScript', 'Vue 3', 'React', 'Three.js / WebGL', 'Tailwind CSS', 'HTML5 & CSS3']
+      items: ['JavaScript (ES6+)', 'TypeScript', 'Next.js 15', 'React', 'Vue 3', 'Three.js / WebGL', 'Tailwind CSS', 'HTML5 & CSS3']
     },
     {
       group: 'Backend & Database',
@@ -223,7 +248,8 @@ export const RESUME = {
         'Merancang dan meluncurkan HijrahIn — direktori kajian & 100+ circle komunitas Muslim dengan antarmuka responsif.',
         'Membangun Sakinah Digital menggunakan Vue 3 untuk pembuatan undangan pernikahan digital yang cepat dan mobile-friendly.',
         'Mengembangkan KRILLION Indonesia — game trivia kuis jawaban langka dengan mode Duel 1v1, audio ambien bawah laut, dan kontrol aksesibilitas.',
-        'Membangun Netflix Clone berbasis React, Vite, Tailwind CSS, dan TMDB API v3 lengkap dengan pemutar trailer YouTube resmi dan tampilan responsif mobile.'
+        'Membangun Netflix Clone berbasis React, Vite, Tailwind CSS, dan TMDB API v3 lengkap dengan pemutar trailer YouTube resmi dan tampilan responsif mobile.',
+        'Merancang Spotify Clone dengan Next.js 15, TypeScript, dan AudioMeta API — mencakup inspektor BPM/Key/ISRC, live search, pemutar audio preview 30 detik, dan pustaka playlist lokal.'
       ]
     }
   ]

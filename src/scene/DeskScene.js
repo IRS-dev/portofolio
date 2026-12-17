@@ -705,14 +705,14 @@ export class DeskScene {
     this.worksGroup.add(counterFace);
 
     this.cartridges = [];
-    const bodyGeo = new THREE.BoxGeometry(0.42, 0.34, 0.055);
+    const bodyGeo = new THREE.BoxGeometry(0.42, 0.34, 0.042);
     const bodyMat = new THREE.MeshStandardMaterial({ color: '#1e2430', roughness: 0.45, metalness: 0.25 });
-    const labelGeo = new THREE.BoxGeometry(0.32, 0.22, 0.06);
-    const shutterGeo = new THREE.BoxGeometry(0.16, 0.08, 0.062);
+    const labelGeo = new THREE.BoxGeometry(0.32, 0.22, 0.046);
+    const shutterGeo = new THREE.BoxGeometry(0.16, 0.08, 0.048);
     const shutterMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.85, roughness: 0.25 });
 
     const count = PROJECTS.length;
-    const zSpan = 0.34;
+    const zSpan = 0.38;
     PROJECTS.forEach((proj, idx) => {
       const cart = new THREE.Group();
       const tPos = count > 1 ? idx / (count - 1) : 0.5;
