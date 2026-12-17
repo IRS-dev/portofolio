@@ -711,9 +711,12 @@ export class DeskScene {
     const shutterGeo = new THREE.BoxGeometry(0.16, 0.08, 0.062);
     const shutterMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.85, roughness: 0.25 });
 
+    const count = PROJECTS.length;
+    const zSpan = 0.34;
     PROJECTS.forEach((proj, idx) => {
       const cart = new THREE.Group();
-      cart.position.set(0, 0.22, -0.14 + idx * 0.13);
+      const tPos = count > 1 ? idx / (count - 1) : 0.5;
+      cart.position.set(0, 0.22, -zSpan / 2 + tPos * zSpan);
       cart.userData.baseY = 0.22;
 
       cart.add(new THREE.Mesh(bodyGeo, bodyMat));
@@ -739,7 +742,7 @@ export class DeskScene {
     });
 
     this.scene.add(this.worksGroup);
-    this.registerInteractive(this.worksGroup, { id: 'works', label: 'Works (3 Projects)', action: 'works' });
+    this.registerInteractive(this.worksGroup, { id: 'works', label: `Works (${PROJECTS.length} Projects)`, action: 'works' });
   }
 
   buildDeskAccessories() {

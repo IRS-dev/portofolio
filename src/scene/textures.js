@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { EXPLORATIONS } from '../data/portfolioData.js';
+import { EXPLORATIONS, PROJECTS } from '../data/portfolioData.js';
 
 function configureTexture(tex, repeatX = 1, repeatY = 1, anisotropy = 4) {
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -386,7 +386,7 @@ export class CRTScreenRenderer {
 
       ctx.fillStyle = 'rgba(191, 219, 254, 0.78)';
       ctx.font = '500 12px "JetBrains Mono", monospace';
-      ctx.fillText('MAHASISWA UT · 3 LIVE PROJECTS READY', 38, 334);
+      ctx.fillText(`MAHASISWA UT · ${PROJECTS.length} LIVE PROJECTS READY`, 38, 334);
     }
 
     // Subtle scanlines
@@ -1011,7 +1011,7 @@ export function createWorksCounterTexture() {
 
   ctx.fillStyle = '#38bdf8';
   ctx.textAlign = 'right';
-  ctx.fillText('03', 237, 40);
+  ctx.fillText(String(PROJECTS.length).padStart(2, '0'), 237, 40);
 
   return configureTexture(new THREE.CanvasTexture(canvas));
 }

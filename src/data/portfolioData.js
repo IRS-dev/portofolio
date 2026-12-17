@@ -100,6 +100,31 @@ export const PROJECTS = [
     tags: ['Trivia Game', 'Web Audio', 'Duel 1v1', 'Accessibility'],
     previewBadge: 'Zona Cahaya · 0m',
     previewStats: ['Mode Harian', 'Duel 1v1', 'Audio Bawah Laut']
+  },
+  {
+    id: 'netflix-clone',
+    title: 'Netflix Clone',
+    shortName: 'Netflix Clone',
+    category: 'Streaming Web App',
+    year: '2026',
+    folderColor: '#e50914',
+    accentColor: '#f87171',
+    bgGradient: ['#450a0a', '#991b1b', '#09090b'],
+    url: 'https://irs-dev.github.io/netflix-clone/',
+    repoUrl: 'https://github.com/IRS-dev/netflix-clone',
+    headline: 'Kloning antarmuka Netflix responsif bertenaga TMDB API v3 dengan pemutar trailer YouTube',
+    description:
+      'Aplikasi web streaming modern yang dibangun menggunakan React, Vite, dan Tailwind CSS terintegrasi TMDB API v3 — menampilkan pencarian film & serial, modal sinema pemutar trailer YouTube resmi, tombol Watch Now ke Netflix, serta desain mobile-first.',
+    info: {
+      linkLabel: 'irs-dev.github.io/netflix-clone',
+      platform: 'Responsive Web Application',
+      stack: 'React · Vite · Tailwind CSS · TMDB API v3',
+      timeline: '2026',
+      focus: 'API Integration, Cinema Modal & Mobile UX'
+    },
+    tags: ['React', 'Tailwind CSS', 'TMDB API', 'YouTube Trailers'],
+    previewBadge: 'React · TMDB API',
+    previewStats: ['Cinema Trailers', 'TMDB v3 Live', 'Mobile Responsive']
   }
 ];
 
@@ -136,6 +161,16 @@ export const EXPLORATIONS = [
   },
   {
     id: 'exp-4',
+    title: 'NETFLIX CLONE',
+    subtitle: 'React · Tailwind · TMDB API v3',
+    tag: 'PROJECT 04',
+    accent: '#e50914',
+    bg: ['#2b0709', '#6e0d14'],
+    url: 'https://irs-dev.github.io/netflix-clone/',
+    summary: 'Eksplorasi film & serial TMDB, pemutar trailer YouTube sinema, dan tampilan responsif HP.'
+  },
+  {
+    id: 'exp-5',
     title: 'FULLSTACK ARCHITECTURE',
     subtitle: 'REST API · Auth · Database Design',
     tag: 'ENGINEERING',
@@ -145,7 +180,7 @@ export const EXPLORATIONS = [
     summary: 'Node.js, Express, PostgreSQL/MySQL, integrasi frontend modern & CI/CD.'
   },
   {
-    id: 'exp-5',
+    id: 'exp-6',
     title: 'THREE.JS WEBGL LAB',
     subtitle: 'Procedural 3D Desk & Shaders',
     tag: 'CREATIVE DEV',
@@ -153,16 +188,6 @@ export const EXPLORATIONS = [
     bg: ['#261808', '#52320d'],
     url: 'https://github.com/irs-dev',
     summary: 'Eksperimen pencahayaan PBR, animasi kamera interaktif, dan hologram partikel.'
-  },
-  {
-    id: 'exp-6',
-    title: 'UNIVERSITAS TERBUKA',
-    subtitle: 'Academic & Self-Driven Builder',
-    tag: 'PROFILE',
-    accent: '#60a5fa',
-    bg: ['#0c1c36', '#1e3a6d'],
-    url: 'https://github.com/irs-dev',
-    summary: 'Belajar mandiri terstruktur sebagai Mahasiswa UT sambil ship produk nyata.'
   }
 ];
 
@@ -197,7 +222,8 @@ export const RESUME = {
       bullets: [
         'Merancang dan meluncurkan HijrahIn — direktori kajian & 100+ circle komunitas Muslim dengan antarmuka responsif.',
         'Membangun Sakinah Digital menggunakan Vue 3 untuk pembuatan undangan pernikahan digital yang cepat dan mobile-friendly.',
-        'Mengembangkan KRILLION Indonesia — game trivia kuis jawaban langka dengan mode Duel 1v1, audio ambien bawah laut, dan kontrol aksesibilitas.'
+        'Mengembangkan KRILLION Indonesia — game trivia kuis jawaban langka dengan mode Duel 1v1, audio ambien bawah laut, dan kontrol aksesibilitas.',
+        'Membangun Netflix Clone berbasis React, Vite, Tailwind CSS, dan TMDB API v3 lengkap dengan pemutar trailer YouTube resmi dan tampilan responsif mobile.'
       ]
     }
   ]

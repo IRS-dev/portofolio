@@ -287,7 +287,7 @@ export class OverlayManager {
             </div>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
-              <button class="btn-os btn-os-primary" data-jump-action="works" type="button">Lihat 3 Project Live →</button>
+              <button class="btn-os btn-os-primary" data-jump-action="works" type="button">Lihat ${PROJECTS.length} Project Live →</button>
               <button class="btn-os" data-jump-action="resume" type="button">Buka Resume / CV</button>
               <button class="btn-os" data-jump-action="message" type="button">Hubungi Saya</button>
             </div>
@@ -455,7 +455,7 @@ export class OverlayManager {
         </section>
 
         <section>
-          <div class="lite-section-title">Selected Projects (03)</div>
+          <div class="lite-section-title">Selected Projects (${String(PROJECTS.length).padStart(2, '0')})</div>
           <div class="lite-projects-grid">
             ${PROJECTS.map(
               (item) => `
